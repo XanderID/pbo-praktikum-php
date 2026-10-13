@@ -1,0 +1,120 @@
+<?php
+// Portal utama repositori praktikum Pemrograman Berorientasi Objek PHP
+// Muhamad Mulqi Adiyat Abdilah Ruswandi (2530521082) - Teknik Informatika 3C UMMI
+
+require_once __DIR__ . '/libs/bootstrap.php';
+
+// Daftar modul pertemuan praktikum yang telah diselesaikan
+$daftarPertemuan = [
+    [
+        "nomor" => "02",
+        "judul" => "Pengenalan Tools & Sintaks Dasar PHP",
+        "path" => "pertemuan-02/",
+        "status" => "Tersedia",
+        "deskripsi" => "Penyiapan web server lokal (XAMPP/Apache), variabel, tipe data, percabangan if/else, perulangan for/foreach, function modular, uji debugging, dan aplikasi tugas mandiri billing servis kendaraan.",
+        "jumlah_file" => "8 Berkas Program"
+    ]
+];
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum PBO PHP - Portal Laboratorium</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8 font-sans min-h-screen">
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- Header Banner -->
+        <header class="bg-blue-900 text-white rounded-2xl p-6 md:p-10 shadow-lg space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <span class="bg-white/20 border border-white/30 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+                    Laboratorium Pemrograman Berorientasi Objek
+                </span>
+                <span class="text-xs text-blue-200">
+                    PHP Version: <?php echo $phpVersion; ?>
+                </span>
+            </div>
+
+            <div class="space-y-1">
+                <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Portal Praktikum PBO PHP</h1>
+                <p class="text-blue-200 text-sm md:text-base">
+                    Program Studi Teknik Informatika, Fakultas Sains dan Teknologi, Universitas Muhammadiyah Sukabumi
+                </p>
+            </div>
+
+            <div class="pt-4 border-t border-blue-800 flex flex-wrap gap-4 text-xs md:text-sm text-blue-200">
+                <span><strong>Nama:</strong> <?php echo $namaMahasiswa; ?></span>
+                <span><strong>NIM:</strong> <?php echo $nimMahasiswa; ?></span>
+                <span><strong>Kelas:</strong> <?php echo $kelasMahasiswa; ?></span>
+                <span><strong>Dosen:</strong> <?php echo $dosenPengampu; ?></span>
+            </div>
+        </header>
+
+        <!-- Daftar Pertemuan -->
+        <section class="space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-bold text-slate-900 border-l-4 border-blue-800 pl-3">Daftar Modul Pertemuan</h2>
+                <span class="text-xs text-slate-500 font-medium"><?php echo count($daftarPertemuan); ?> Modul Aktif</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <?php foreach ($daftarPertemuan as $item): ?>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 hover:shadow-md transition">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-900 font-bold text-xs px-2.5 py-0.5 rounded-md">
+                                    Pertemuan <?php echo $item['nomor']; ?>
+                                </span>
+                                <span class="bg-emerald-100 text-emerald-800 font-semibold text-xs px-2 py-0.5 rounded-md">
+                                    <?php echo $item['status']; ?>
+                                </span>
+                                <span class="text-xs text-slate-400">
+                                    &bull; <?php echo $item['jumlah_file']; ?>
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900"><?php echo htmlspecialchars($item['judul']); ?></h3>
+                            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                <?php echo htmlspecialchars($item['deskripsi']); ?>
+                            </p>
+                        </div>
+                        <a href="<?php echo htmlspecialchars($item['path']); ?>" 
+                           class="shrink-0 bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs md:text-sm py-2.5 px-5 rounded-xl transition shadow-sm">
+                            Buka Modul Pertemuan 
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <!-- Panduan & Navigasi Cepat -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                <h3 class="text-sm font-bold text-slate-900">Dokumentasi Modul</h3>
+                <p class="text-xs text-slate-600">
+                    Setiap folder pertemuan dilengkapi file README.md tersendiri yang memuat penjelasan teori, capaian praktikum, rincian file, dan pembahasan pertanyaan refleksi.
+                </p>
+                <div class="pt-2">
+                    <a href="pertemuan-02/README.md" class="text-blue-700 hover:text-blue-900 text-xs font-semibold">
+                        Lihat Dokumentasi Pertemuan 02 
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                <h3 class="text-sm font-bold text-slate-900">Status Server Lokal</h3>
+                <div class="text-xs text-slate-600 space-y-1">
+                    <p><strong>Web Server:</strong> <?php echo htmlspecialchars($serverSoftware); ?></p>
+                    <p><strong>Runtime:</strong> PHP <?php echo $phpVersion; ?></p>
+                    <p><strong>Waktu Server:</strong> <?php echo $waktuAkses; ?></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <?php renderFooterLaboratorium(); ?>
+    </div>
+</body>
+</html>
