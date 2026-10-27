@@ -13,6 +13,14 @@ $daftarPertemuan = [
         "status" => "Tersedia",
         "deskripsi" => "Penyiapan web server lokal (XAMPP/Apache), variabel, tipe data, percabangan if/else, perulangan for/foreach, function modular, uji debugging, dan aplikasi tugas mandiri billing servis kendaraan.",
         "jumlah_file" => "8 Berkas Program"
+    ],
+    [
+        "nomor" => "04",
+        "judul" => "Constructor, Destructor, & Overloading",
+        "path" => "pertemuan-04/",
+        "status" => "Tersedia",
+        "deskripsi" => "Siklus hidup objek PHP 8+, inisialisasi constructor property promotion, pembersihan memori destructor, property/method overloading dengan magic methods (__get, __set, __isset, __unset, __call), dan studi kasus CRUD Mahasiswa berbasis OOP.",
+        "jumlah_file" => "9 Berkas Program"
     ]
 ];
 ?>
