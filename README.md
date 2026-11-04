@@ -2,7 +2,7 @@
 
 Repositori praktikum Pemrograman Berorientasi Objek (PBO) Program Studi Teknik Informatika, Fakultas Sains dan Teknologi, Universitas Muhammadiyah Sukabumi (UMMI).
 
-Memuat modul praktikum terstruktur, latihan terbimbing, pengujian kesalahan sintaks (debugging), studi kasus berorientasi objek, dan tugas praktikum mandiri berbasis bahasa pemrograman PHP.
+Memuat modul praktikum terstruktur, latihan terbimbing, pengujian kesalahan sintaks (debugging), studi kasus berorientasi objek, enkapsulasi, hierarki pewarisan class (inheritance), dan tugas praktikum mandiri berbasis bahasa pemrograman PHP.
 
 ---
 
@@ -21,10 +21,10 @@ Memuat modul praktikum terstruktur, latihan terbimbing, pengujian kesalahan sint
 ```text
 php/
 |-- index.php                           # Portal utama laboratorium praktikum PBO (daftar seluruh modul)
-|-- README.md                           # Dokumentasi umum praktikum PHP
+|-- README.md                           # Dokumentasi umum repositori praktikum PHP
 |-- libs/                               # Pustaka bersama (shared libraries)
 |   `-- bootstrap.php                   # Inisialisasi identitas, URL resolver, navigasi & palet UI
-|-- pertemuan-02/                       # Modul Pertemuan 02: Pengenalan Tools & Sintaks Dasar PHP
+|-- pertemuan-02/                       # Modul 02: Pengenalan Tools & Sintaks Dasar PHP
 |   |-- README.md                       # Panduan teknis lengkap Pertemuan 02
 |   |-- index.php                       # Portal navigasi modul & Program Hello PHP
 |   |-- 01_dasar_sintaks.php            # Praktik sintaks: Variabel, Tipe Data, Percabangan, Loop, & Fungsi
@@ -34,17 +34,46 @@ php/
 |   |-- perulangan.php                  # Latihan 3: Deret Angka 1-10 & Analisis Bilangan
 |   |-- fungsi.php                      # Latihan 4: Modular Function Luas Bangun Datar
 |   `-- tugas_kalkulator_servis.php     # Tugas Mandiri: Sistem Servis Otomotif AutoTech Pro
-`-- pertemuan-04/                       # Modul Pertemuan 04: Constructor, Destructor, & Overloading
-    |-- README.md                       # Panduan teknis lengkap Pertemuan 04
-    |-- index.php                       # Dashboard utama CRUD Mahasiswa PBO berbasis Session & CSRF
-    |-- Mahasiswa.php                   # Model entitas Mahasiswa (Constructor Promotion, Destructor, Overloading)
-    |-- DataMahasiswa.php               # Repositori CRUD koleksi objek Mahasiswa
-    |-- 01_constructor.php              # Percobaan 4.1: Constructor & Nilai Default Parameter
-    |-- 02_destructor.php               # Percobaan 4.2: Destructor, Object Lifetime, & Heap Memory
-    |-- 03_overloading_property.php     # Percobaan 4.3: Property Overloading (__set, __get, __isset, __unset)
-    |-- 04_overloading_method.php       # Percobaan 4.4: Method Overloading (__call, __callStatic)
-    |-- 05_studi_kasus_buku.php         # Latihan Mandiri: Manajemen Katalog Buku Perpustakaan
-    `-- demo_konsep.php                 # Runner uji cepat konsol CLI dan web
+|-- pertemuan-04/                       # Modul 04: Constructor, Destructor, & Overloading
+|   |-- README.md                       # Panduan teknis lengkap Pertemuan 04
+|   |-- index.php                       # Dashboard utama CRUD Mahasiswa PBO berbasis Session & CSRF
+|   |-- Mahasiswa.php                   # Model entitas Mahasiswa (Constructor Promotion, Destructor, Overloading)
+|   |-- DataMahasiswa.php               # Repositori CRUD koleksi objek Mahasiswa
+|   |-- 01_constructor.php              # Percobaan 4.1: Constructor & Nilai Default Parameter
+|   |-- 02_destructor.php               # Percobaan 4.2: Destructor, Object Lifetime, & Heap Memory
+|   |-- 03_overloading_property.php     # Percobaan 4.3: Property Overloading (__set, __get, __isset, __unset)
+|   |-- 04_overloading_method.php       # Percobaan 4.4: Method Overloading (__call, __callStatic)
+|   |-- 05_studi_kasus_buku.php         # Latihan Mandiri: Manajemen Katalog Buku Perpustakaan
+|   `-- demo_konsep.php                 # Runner uji cepat konsol CLI dan web
+|-- pertemuan-05/                       # Modul 05: Enkapsulasi (Encapsulation)
+|   |-- README.md                       # Panduan teknis lengkap Pertemuan 05
+|   |-- index.php                       # Dashboard utama CRUD Mahasiswa Terenkapsulasi (NIM Immutable)
+|   |-- Mahasiswa.php                   # Model entitas Mahasiswa dengan 8 atribut private & setter defensif
+|   |-- DataMahasiswa.php               # Repositori CRUD Mahasiswa berbasis Session & Getter
+|   |-- contoh1.php                     # Percobaan 5.1: Masalah Celah Modifikasi pada Properti Public
+|   |-- contoh2.php                     # Percobaan 5.2: Proteksi State via Private, Getter, & Setter
+|   |-- contoh3.php                     # Percobaan 5.3: Immutability Identitas (NIM Read-Only tanpa Setter)
+|   |-- contoh4.php                     # Percobaan 5.4: Konsolidasi Aturan Bisnis (trim, mb_strlen, rentang)
+|   |-- contoh5.php                     # Percobaan 5.5: Enkapsulasi Perilaku Transaksional (Class Rekening)
+|   |-- tugas1_produk.php               # Tugas 1: Analisis Access Modifier (public, protected, private)
+|   |-- tugas2_buku.php                 # Tugas 2: Manajemen Stok Buku Defensif (tambahStok / kurangiStok)
+|   `-- demo_konsep.php                 # Runner pengujian otomatis 10 skenario wajib modul 05
+`-- pertemuan-06/                       # Modul 06: Inheritance (Pewarisan Class)
+    |-- README.md                       # Panduan teknis lengkap Pertemuan 06
+    |-- index.php                       # Dashboard CRUD Mahasiswa Berbasis Inheritance (Reguler & Beasiswa)
+    |-- Mahasiswa.php                   # Parent Abstract Class dengan method abstrak hitungBiaya() & getJenis()
+    |-- MahasiswaReguler.php            # Child Class Mahasiswa Reguler (Overriding hitungBiaya: UKT penuh)
+    |-- MahasiswaBeasiswa.php           # Child Class Mahasiswa Beasiswa (Overriding hitungBiaya: Potongan %)
+    |-- DataMahasiswa.php               # Repositori polimorfis penyimpan objek bertipe Mahasiswa
+    |-- contoh1.php                     # Percobaan 6.1: Pewarisan Perilaku via Keyword extends
+    |-- contoh2.php                     # Percobaan 6.2: Constructor Chaining via parent::__construct()
+    |-- contoh3.php                     # Percobaan 6.3: Batas Enkapsulasi Pewarisan (private vs protected)
+    |-- contoh4.php                     # Percobaan 6.4: Method Overriding dan Kompatibilitas Signature
+    |-- contoh5.php                     # Percobaan 6.5: Pemanggilan parent:: dan Horizontal Code Reuse via Trait
+    |-- tugas1_diagram.php              # Tugas 1: Diagram Struktur Class UML dan 3 Alasan Desain
+    |-- tugas2_pegawai.php              # Tugas 2: Sistem Kompensasi Pegawai (PegawaiTetap & PegawaiKontrak)
+    |-- tugas4_analisis.php             # Tugas 4: Kajian Kritis Relasi Objek IS-A vs HAS-A (Komposisi)
+    `-- demo_konsep.php                 # Runner pengujian otomatis 12 skenario wajib modul 06
 ```
 
 ---
@@ -55,6 +84,8 @@ php/
 | :---: | :--- | :--- | :--- |
 | **02** | [Pertemuan 02: Pengenalan Tools & Sintaks Dasar PHP](./pertemuan-02/) | Penyiapan lingkungan kerja web server lokal (Apache & PHP 8.3), pemahaman arsitektur server-side HTTP, penguasaan sintaks dasar (variabel, 5 tipe data dinamis, percabangan if/elseif/else, perulangan for/foreach, fungsi modular berparameter dengan return value), pembiasaan membaca error interpreter (syntax debugging), serta tugas mandiri komputasi billing servis otomotif terpadu (AutoTech Pro). | Selesai |
 | **04** | [Pertemuan 04: Constructor, Destructor, & Overloading](./pertemuan-04/) | Pendalaman siklus hidup objek pada memori heap PHP: inisialisasi instan via Constructor Property Promotion (PHP 8+) dengan validasi defensif parameter awal, pembebasan memori otomatis oleh Garbage Collector via Destructor (__destruct), pembuktian object aliasing reference counter, implementasi dynamic property overloading (__set, __get, __isset, __unset) dengan whitelist atribut, dynamic method overloading (__call, __callStatic), serta implementasi aplikasi CRUD Mahasiswa berbasis OOP dan studi kasus perpustakaan (Buku). | Selesai |
+| **05** | [Pertemuan 05: Enkapsulasi (Encapsulation)](./pertemuan-05/) | Perlindungan integritas state objek dari modifikasi luar class, penguasaan visibility modifier (private, protected, public), perancangan gerbang getter dan setter dengan validasi defensif terpusat, penerapan immutability pada identitas unik (NIM read-only tanpa setNim), enkapsulasi berbasis perilaku bisnis nyata (operasi setor dan tarik pada class Rekening), serta refactoring arsitektur aplikasi CRUD Mahasiswa. | Selesai |
+| **06** | [Pertemuan 06: Inheritance (Pewarisan Class)](./pertemuan-06/) | Perancangan arsitektur berorientasi objek menggunakan inheritance: pemahaman hubungan is-a versus has-a (komposisi), superclass abstrak Mahasiswa, subclass MahasiswaReguler dan MahasiswaBeasiswa, constructor chaining parent::__construct(), method overriding hitungBiaya(), pemanfaatan trait sebagai horizontal reuse, serta dashboard CRUD polimorfis. | Selesai |
 
 ---
 
@@ -87,11 +118,48 @@ Dokumentasi teknis lengkap dapat diakses pada [pertemuan-04/README.md](./pertemu
 
 ---
 
+### Rincian Modul Pertemuan 05
+
+Dokumentasi teknis lengkap dapat diakses pada [pertemuan-05/README.md](./pertemuan-05/README.md). Berkas yang telah diimplementasikan:
+1. [Mahasiswa.php](./pertemuan-05/Mahasiswa.php) - Model kelas entitas mahasiswa terenkapsulasi murni dengan 8 atribut `private`, validasi defensif terpusat pada setter, constructor delegasi, dan NIM immutable tanpa `setNim()`.
+2. [DataMahasiswa.php](./pertemuan-05/DataMahasiswa.php) - Repositori koleksi data mahasiswa berbasis sesi PHP (`$_SESSION['pbo5_mahasiswa']`) dengan pemanggilan data via method getter dan validasi keunikan NIM.
+3. [index.php](./pertemuan-05/index.php) - Dashboard utama CRUD Mahasiswa berantarmuka modern Tailwind CSS v4, input sanitasi, NIM terkunci `readonly` pada mode edit, proteksi CSRF token, dan flash alert.
+4. [contoh1.php](./pertemuan-05/contoh1.php) - Percobaan 5.1: Demonstrasi kelemahan properti `public` yang dapat dibypass setelah konstruktor selesai dieksekusi.
+5. [contoh2.php](./pertemuan-05/contoh2.php) - Percobaan 5.2: Proteksi keadaan objek via atribut `private`, `getSemester()`, dan `setSemester()` dengan penolakan semester negatif via exception.
+6. [contoh3.php](./pertemuan-05/contoh3.php) - Percobaan 5.3: Penerapan *read-only property* pada NIM demi menjaga keutuhan relasi data.
+7. [contoh4.php](./pertemuan-05/contoh4.php) - Percobaan 5.4: Konsolidasi dua aturan bisnis (`trim()`, `mb_strlen()` minimal 3 karakter, dan rentang semester 1–14).
+8. [contoh5.php](./pertemuan-05/contoh5.php) - Percobaan 5.5: Enkapsulasi berbasis perilaku (*Behavioral Encapsulation*) pada class `Rekening` (`saldo` private, operasi `setor()` dan `tarik()`).
+9. [tugas1_produk.php](./pertemuan-05/tugas1_produk.php) - Tugas 1: Analisis komparatif *access modifier* (`public`, `protected`, `private`) dari dalam class, dari subclass (`ProdukDigital`), dan dari global scope.
+10. [tugas2_buku.php](./pertemuan-05/tugas2_buku.php) - Tugas 2: Manajemen stok buku defensif dengan validasi judul dan operasi `tambahStok()` / `kurangiStok()`.
+11. [demo_konsep.php](./pertemuan-05/demo_konsep.php) - Runner pengujian otomatis 10 skenario wajib modul praktikum 05 (CLI & Web).
+
+---
+
+### Rincian Modul Pertemuan 06
+
+Dokumentasi teknis lengkap dapat diakses pada [pertemuan-06/README.md](./pertemuan-06/README.md). Berkas yang telah diimplementasikan:
+1. [Mahasiswa.php](./pertemuan-06/Mahasiswa.php) - Superclass abstrak Mahasiswa yang mewariskan properti dasar (`nim`, `nama`, `prodi`, `semester`), validasi identitas, serta dua method abstrak: `hitungBiaya(): int` dan `getJenis(): string`.
+2. [MahasiswaReguler.php](./pertemuan-06/MahasiswaReguler.php) - Subclass turunan Mahasiswa yang mengelola properti `ukt`, menerapkan constructor chaining, dan meng-override `hitungBiaya()` (UKT penuh).
+3. [MahasiswaBeasiswa.php](./pertemuan-06/MahasiswaBeasiswa.php) - Subclass turunan Mahasiswa yang mengelola `ukt` dan `potonganPersen` (0–100%), serta meng-override `hitungBiaya()` menggunakan rumus pembagian bulat `intdiv()`.
+4. [DataMahasiswa.php](./pertemuan-06/DataMahasiswa.php) - Repositori polimorfis penyimpan objek bertipe `Mahasiswa` berbasis Sesi PHP (`$_SESSION['pbo6_mahasiswa']`) yang mendukung pergantian kategori (Reguler <-> Beasiswa) pada NIM yang sama.
+5. [index.php](./pertemuan-06/index.php) - Dashboard CRUD Mahasiswa berbasis inheritance dengan Tailwind CSS v4, radio/select jenis mahasiswa dengan input potongan dinamis via JavaScript, tabel data polimorfis, proteksi CSRF, dan flash message.
+6. [contoh1.php](./pertemuan-06/contoh1.php) - Percobaan 6.1: Penggunaan keyword `extends` untuk mewariskan method dan constructor parent secara otomatis.
+7. [contoh2.php](./pertemuan-06/contoh2.php) - Percobaan 6.2: Penerapan constructor child dan pemanggilan eksplisit `parent::__construct()` untuk mencegah uninitialized properties.
+8. [contoh3.php](./pertemuan-06/contoh3.php) - Percobaan 6.3: Perbedaan ruang lingkup `private` vs `protected` dalam hierarki pewarisan class.
+9. [contoh4.php](./pertemuan-06/contoh4.php) - Percobaan 6.4: Konsep *method overriding* pada subclass serta perbedaannya dengan *method overloading* PHP.
+10. [contoh5.php](./pertemuan-06/contoh5.php) - Percobaan 6.5: Kombinasi pemanggilan `parent::namaMethod()` dan penggunaan `trait` (memperjelas PHP menganut single class inheritance).
+11. [tugas1_diagram.php](./pertemuan-06/tugas1_diagram.php) - Tugas 1: Diagram struktur class UML (Mahasiswa, Reguler, Beasiswa), 3 alasan pemilihan desain, dan perbandingan access modifier.
+12. [tugas2_pegawai.php](./pertemuan-06/tugas2_pegawai.php) - Tugas 2: Implementasi inheritance sistem penggajian (Parent abstract `Pegawai` dengan turunan `PegawaiTetap` dan `PegawaiKontrak`).
+13. [tugas4_analisis.php](./pertemuan-06/tugas4_analisis.php) - Tugas 4: Analisis relasi *is-a* vs *has-a* pada 4 skenario praktikum serta pembahasan antipattern *misused inheritance* dan solusinya.
+14. [demo_konsep.php](./pertemuan-06/demo_konsep.php) - Runner pengujian otomatis 12 skenario wajib modul praktikum 06 (CLI & Web).
+
+---
+
 ## Lingkungan Pengembangan dan Kebutuhan Sistem
 
 | Perangkat / Tool | Versi / Spesifikasi | Peran Teknis |
 | :--- | :--- | :--- |
-| PHP Runtime | PHP 8.2+ / PHP 8.3+ | Interpreter pengeksekusi kode PHP (fitur Constructor Property Promotion memerlukan PHP 8.0+) |
+| PHP Runtime | PHP 8.2+ / PHP 8.3+ | Interpreter pengeksekusi kode PHP (Constructor Property Promotion, Strict Types, Union Types) |
 | Web Server | Apache (via XAMPP / Laragon) | Melayani permintaan HTTP dan menghubungkan request ke runtime PHP |
 | Code Editor | Visual Studio Code | Menulis dan mengelola file sumber proyek |
 | Web Browser | Google Chrome / Edge / Firefox | Merender dan menampilkan output antarmuka web |
@@ -119,16 +187,18 @@ Setelah server aktif, buka peramban web dan akses:
 * **Akses Langsung per Pertemuan**:
   * Modul Pertemuan 02: `http://localhost:8000/pertemuan-02/`
   * Modul Pertemuan 04: `http://localhost:8000/pertemuan-04/`
+  * Modul Pertemuan 05: `http://localhost:8000/pertemuan-05/`
+  * Modul Pertemuan 06: `http://localhost:8000/pertemuan-06/`
 
 #### Opsi Alternatif: Menjalankan Khusus per Modul Tertentu
 Jika ingin menjalankan web server lokal langsung di dalam folder pertemuan tertentu:
 ```bash
-# Menjalankan khusus modul Pertemuan 02
-cd pertemuan-02
+# Menjalankan khusus modul Pertemuan 05
+cd pertemuan-05
 php -S localhost:8000
 
-# Menjalankan khusus modul Pertemuan 04
-cd pertemuan-04
+# Menjalankan khusus modul Pertemuan 06
+cd pertemuan-06
 php -S localhost:8000
 ```
 *(Buka `http://localhost:8000` pada peramban).*
@@ -146,13 +216,13 @@ php -S localhost:8000
      ```text
      http://localhost/pbo_php/
      ```
-   * **Modul Pertemuan 02**:
+   * **Modul Pertemuan 05**:
      ```text
-     http://localhost/pbo_php/pertemuan-02/
+     http://localhost/pbo_php/pertemuan-05/
      ```
-   * **Modul Pertemuan 04**:
+   * **Modul Pertemuan 06**:
      ```text
-     http://localhost/pbo_php/pertemuan-04/
+     http://localhost/pbo_php/pertemuan-06/
      ```
 
 ---
@@ -162,34 +232,33 @@ php -S localhost:8000
 Jalankan perintah berikut pada terminal dari direktori `php/` untuk memastikan integritas sintaks seluruh berkas PHP:
 
 ```bash
-# Pengecekan modul Pertemuan 02
-php -l pertemuan-02/index.php
-php -l pertemuan-02/tugas_kalkulator_servis.php
+# Pengecekan modul Pertemuan 05
+php -l pertemuan-05/Mahasiswa.php
+php -l pertemuan-05/DataMahasiswa.php
+php -l pertemuan-05/index.php
+php -l pertemuan-05/demo_konsep.php
 
-# Pengecekan modul Pertemuan 04
-php -l pertemuan-04/Mahasiswa.php
-php -l pertemuan-04/DataMahasiswa.php
-php -l pertemuan-04/index.php
-php -l pertemuan-04/01_constructor.php
-php -l pertemuan-04/02_destructor.php
-php -l pertemuan-04/03_overloading_property.php
-php -l pertemuan-04/04_overloading_method.php
-php -l pertemuan-04/05_studi_kasus_buku.php
+# Pengecekan modul Pertemuan 06
+php -l pertemuan-06/Mahasiswa.php
+php -l pertemuan-06/MahasiswaReguler.php
+php -l pertemuan-06/MahasiswaBeasiswa.php
+php -l pertemuan-06/DataMahasiswa.php
+php -l pertemuan-06/index.php
+php -l pertemuan-06/demo_konsep.php
 ```
 
 ---
 
-### 4. Eksekusi Skrip Pengujian Cepat via CLI
+### 4. Eksekusi Skrip Pengujian Otomatis via CLI
 
-Modul Pertemuan 04 menyediakan pengujian konsol tanpa melalui web browser:
+Pengujian otomatis skenario wajib dapat dijalankan langsung di terminal tanpa membuka web browser:
 
 ```bash
-# Dari direktori php/
-php pertemuan-04/demo_konsep.php
+# Pengujian modul Pertemuan 05 (10 skenario terverifikasi)
+php pertemuan-05/demo_konsep.php
 
-# Atau masuk ke direktori pertemuan-04
-cd pertemuan-04
-php demo_konsep.php
+# Pengujian modul Pertemuan 06 (12 skenario terverifikasi)
+php pertemuan-06/demo_konsep.php
 ```
 
 ---

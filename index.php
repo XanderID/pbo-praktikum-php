@@ -21,6 +21,22 @@ $daftarPertemuan = [
         "status" => "Tersedia",
         "deskripsi" => "Siklus hidup objek PHP 8+, inisialisasi constructor property promotion, pembersihan memori destructor, property/method overloading dengan magic methods (__get, __set, __isset, __unset, __call), dan studi kasus CRUD Mahasiswa berbasis OOP.",
         "jumlah_file" => "9 Berkas Program"
+    ],
+    [
+        "nomor" => "05",
+        "judul" => "Enkapsulasi (Encapsulation)",
+        "path" => "pertemuan-05/",
+        "status" => "Tersedia",
+        "deskripsi" => "Perlindungan state objek via visibility private, getter dan setter dengan validasi defensif terpusat, immutability identitas (NIM read-only), enkapsulasi perilaku transaksional (Rekening), dan refactoring CRUD Mahasiswa.",
+        "jumlah_file" => "11 Berkas Program"
+    ],
+    [
+        "nomor" => "06",
+        "judul" => "Inheritance (Pewarisan Class)",
+        "path" => "pertemuan-06/",
+        "status" => "Tersedia",
+        "deskripsi" => "Arsitektur parent abstract class Mahasiswa dengan child class MahasiswaReguler dan MahasiswaBeasiswa, constructor chaining parent::__construct(), method overriding hitungBiaya(), trait, dan CRUD polimorfis.",
+        "jumlah_file" => "14 Berkas Program"
     ]
 ];
 ?>
@@ -104,9 +120,18 @@ $daftarPertemuan = [
                 <p class="text-xs text-slate-600">
                     Setiap folder pertemuan dilengkapi file README.md tersendiri yang memuat penjelasan teori, capaian praktikum, rincian file, dan pembahasan pertanyaan refleksi.
                 </p>
-                <div class="pt-2">
-                    <a href="pertemuan-02/README.md" class="text-blue-700 hover:text-blue-900 text-xs font-semibold">
-                        Lihat Dokumentasi Pertemuan 02 
+                <div class="pt-2 flex flex-wrap gap-2 text-xs font-semibold">
+                    <a href="pertemuan-02/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 02
+                    </a>
+                    <a href="pertemuan-04/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 04
+                    </a>
+                    <a href="pertemuan-05/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 05
+                    </a>
+                    <a href="pertemuan-06/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 06
                     </a>
                 </div>
             </div>
