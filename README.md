@@ -74,6 +74,28 @@ php/
     |-- tugas2_pegawai.php              # Tugas 2: Sistem Kompensasi Pegawai (PegawaiTetap & PegawaiKontrak)
     |-- tugas4_analisis.php             # Tugas 4: Kajian Kritis Relasi Objek IS-A vs HAS-A (Komposisi)
     `-- demo_konsep.php                 # Runner pengujian otomatis 12 skenario wajib modul 06
+`-- pertemuan-08/                       # Modul 08: Overloading dan Overriding dalam PHP
+    |-- README.md                       # Panduan teknis lengkap Pertemuan 08
+    |-- index.php                       # Dashboard CRUD Mahasiswa Polimorfis & Playground Presenter __call()
+    |-- Student.php                     # Parent Abstract Class (calculateFee, summary, getCategory)
+    |-- RegularStudent.php              # Subclass Reguler (Biaya penuh)
+    |-- ScholarshipStudent.php          # Subclass Beasiswa (Diskon persentase 0-100%)
+    |-- InternationalStudent.php        # Subclass Mahasiswa Asing (Biaya visa & surcharge kurs)
+    |-- StudentPresenter.php            # Presenter berbasis magic method __call() (showData variatif)
+    |-- StudentRepository.php           # Repositori CRUD Polimorfis berbasis Session
+    |-- contoh1.php                     # Perbandingan Konsep Overloading Java/C++ vs PHP
+    |-- contoh2.php                     # Demonstrasi Variadic Parameter (...$numbers)
+    |-- contoh3.php                     # Overloading Dinamis PHP via __call()
+    |-- contoh4.php                     # Overriding, parent::, dan Subtype Polymorphism
+    |-- contoh5.php                     # Pembatasan Kata Kunci final, private, & Signature
+    |-- tugas1_variadic.php             # Tugas 1: Analisis Variadic vs Traditional Overloading & Refleksi AST
+    |-- tugas2_presenter.php            # Tugas 2: Modifikasi showData(id, name, major) dengan 3 String
+    |-- tugas3_international.php        # Tugas 3: Integrasi InternationalStudent ke Repositori
+    |-- tugas4_analisis.php             # Tugas 4: Analisis Dampak final, private, Visibilitas, & LSP
+    |-- tugas5_refleksi.php             # Tugas 5: Matriks Keputusan Desain (Biasa, Override, __call)
+    |-- latihan_kalkulator.php          # Latihan DOCX: Kalkulator 4 Argumen & Uji Exception
+    |-- latihan_hewan.php               # Latihan DOCX: Subclass Ayam & Fallback Method Parent
+    `-- demo_konsep.php                 # Runner pengujian otomatis 10 skenario wajib modul 08
 ```
 
 ---
@@ -86,6 +108,7 @@ php/
 | **04** | [Pertemuan 04: Constructor, Destructor, & Overloading](./pertemuan-04/) | Pendalaman siklus hidup objek pada memori heap PHP: inisialisasi instan via Constructor Property Promotion (PHP 8+) dengan validasi defensif parameter awal, pembebasan memori otomatis oleh Garbage Collector via Destructor (__destruct), pembuktian object aliasing reference counter, implementasi dynamic property overloading (__set, __get, __isset, __unset) dengan whitelist atribut, dynamic method overloading (__call, __callStatic), serta implementasi aplikasi CRUD Mahasiswa berbasis OOP dan studi kasus perpustakaan (Buku). | Selesai |
 | **05** | [Pertemuan 05: Enkapsulasi (Encapsulation)](./pertemuan-05/) | Perlindungan integritas state objek dari modifikasi luar class, penguasaan visibility modifier (private, protected, public), perancangan gerbang getter dan setter dengan validasi defensif terpusat, penerapan immutability pada identitas unik (NIM read-only tanpa setNim), enkapsulasi berbasis perilaku bisnis nyata (operasi setor dan tarik pada class Rekening), serta refactoring arsitektur aplikasi CRUD Mahasiswa. | Selesai |
 | **06** | [Pertemuan 06: Inheritance (Pewarisan Class)](./pertemuan-06/) | Perancangan arsitektur berorientasi objek menggunakan inheritance: pemahaman hubungan is-a versus has-a (komposisi), superclass abstrak Mahasiswa, subclass MahasiswaReguler dan MahasiswaBeasiswa, constructor chaining parent::__construct(), method overriding hitungBiaya(), pemanfaatan trait sebagai horizontal reuse, serta dashboard CRUD polimorfis. | Selesai |
+| **08** | [Pertemuan 08: Overloading dan Overriding dalam PHP](./pertemuan-08/) | Perbedaan konseptual traditional method overloading (Java/C++) vs overloading dinamis PHP via magic method `__call()`, parameter variadic (`...`), runtime subtype polymorphism, subclass `RegularStudent`, `ScholarshipStudent`, dan `InternationalStudent`, aturan pembatasan `final`, `private`, visibilitas, kompatibilitas signature (LSP), serta dashboard CRUD dengan live presenter playground. | Selesai |
 
 ---
 
@@ -152,6 +175,32 @@ Dokumentasi teknis lengkap dapat diakses pada [pertemuan-06/README.md](./pertemu
 12. [tugas2_pegawai.php](./pertemuan-06/tugas2_pegawai.php) - Tugas 2: Implementasi inheritance sistem penggajian (Parent abstract `Pegawai` dengan turunan `PegawaiTetap` dan `PegawaiKontrak`).
 13. [tugas4_analisis.php](./pertemuan-06/tugas4_analisis.php) - Tugas 4: Analisis relasi *is-a* vs *has-a* pada 4 skenario praktikum serta pembahasan antipattern *misused inheritance* dan solusinya.
 14. [demo_konsep.php](./pertemuan-06/demo_konsep.php) - Runner pengujian otomatis 12 skenario wajib modul praktikum 06 (CLI & Web).
+
+---
+
+### Rincian Modul Pertemuan 08
+
+Dokumentasi teknis lengkap dapat diakses pada [pertemuan-08/README.md](./pertemuan-08/README.md). Berkas yang telah diimplementasikan:
+1. [Student.php](./pertemuan-08/Student.php) - Superclass abstrak entitas mahasiswa dengan atribut terlindungi (`id`, `name`, `baseFee`), method konkret `summary()`, serta method abstrak `calculateFee(): float` dan `getCategory(): string`.
+2. [RegularStudent.php](./pertemuan-08/RegularStudent.php) - Subclass mahasiswa reguler yang meng-override `calculateFee()` (biaya penuh sama dengan base fee).
+3. [ScholarshipStudent.php](./pertemuan-08/ScholarshipStudent.php) - Subclass mahasiswa beasiswa yang mengelola properti `discountPercent` (0-100% tervalidasi defensif) dan meng-override `calculateFee()`.
+4. [InternationalStudent.php](./pertemuan-08/InternationalStudent.php) - Subclass mahasiswa asing (Tugas 3) yang mengelola `countryOfOrigin`, `visaFee`, dan `exchangeRate`, serta meng-override `calculateFee()` dan `summary()`.
+5. [StudentPresenter.php](./pertemuan-08/StudentPresenter.php) - Komponen presentasi berbasis magic method `__call()` yang menangani variasi pemanggilan `showData()` (1, 2, atau 3 parameter string) dan melempar exception defensif.
+6. [StudentRepository.php](./pertemuan-08/StudentRepository.php) - Repositori CRUD polimorfis penyimpan objek bertipe `Student` berbasis Session PHP (`$_SESSION['pbo08_students']`).
+7. [index.php](./pertemuan-08/index.php) - Dashboard CRUD Mahasiswa modern berbasis Tailwind CSS, dilengkapi formulir input/edit polimorfis, kartu ringkasan metrik, tabel dinamis, proteksi CSRF, dan live presenter playground `__call()`.
+8. [contoh1.php](./pertemuan-08/contoh1.php) - Percobaan 8.1: Analisis perbandingan konsep overloading Java, C++, dan PHP.
+9. [contoh2.php](./pertemuan-08/contoh2.php) - Percobaan 8.2: Demonstrasi parameter variadic `int ...$numbers` (Skenario T01).
+10. [contoh3.php](./pertemuan-08/contoh3.php) - Percobaan 8.3: Overloading dinamis PHP via magic method `__call()` (Skenario T02, T03, T04, T05).
+11. [contoh4.php](./pertemuan-08/contoh4.php) - Percobaan 8.4: Overriding method, pemanggilan `parent::summary()`, dan subtype polymorphism (Skenario T06, T07, T08, T09).
+12. [contoh5.php](./pertemuan-08/contoh5.php) - Percobaan 8.5: Aturan kata kunci `final`, `private`, visibilitas, dan eksperimen isolasi override final (Skenario T10).
+13. [tugas1_variadic.php](./pertemuan-08/tugas1_variadic.php) - Tugas 1: Analisis komparatif variadic parameter vs traditional overloading disertai pembuktian refleksi AST.
+14. [tugas2_presenter.php](./pertemuan-08/tugas2_presenter.php) - Tugas 2: Modifikasi `showData(id, name, major)` dengan validasi 3 string dan pengujian kasus ilegal.
+15. [tugas3_international.php](./pertemuan-08/tugas3_international.php) - Tugas 3: Integrasi subclass `InternationalStudent` ke repositori CRUD polimorfis tanpa perubahan kode repositori.
+16. [tugas4_analisis.php](./pertemuan-08/tugas4_analisis.php) - Tugas 4: Analisis mendalam dampak `final`, `private`, dan aturan penurunan visibilitas.
+17. [tugas5_refleksi.php](./pertemuan-08/tugas5_refleksi.php) - Tugas 5: Panduan keputusan desain arsitektur (Method Biasa, Overriding, atau `__call()`).
+18. [latihan_kalkulator.php](./pertemuan-08/latihan_kalkulator.php) - Latihan DOCX: Modifikasi kalkulator 4 argumen dan analisis exception `tambah(10)`.
+19. [latihan_hewan.php](./pertemuan-08/latihan_hewan.php) - Latihan DOCX: Penambahan subclass `Ayam` dan analisis fallback method parent saat `suara()` di `Kucing` dihapus.
+20. [demo_konsep.php](./pertemuan-08/demo_konsep.php) - Runner pengujian otomatis 10 skenario wajib modul 08 (CLI & Web).
 
 ---
 
@@ -245,6 +294,16 @@ php -l pertemuan-06/MahasiswaBeasiswa.php
 php -l pertemuan-06/DataMahasiswa.php
 php -l pertemuan-06/index.php
 php -l pertemuan-06/demo_konsep.php
+
+# Pengecekan modul Pertemuan 08
+php -l pertemuan-08/Student.php
+php -l pertemuan-08/RegularStudent.php
+php -l pertemuan-08/ScholarshipStudent.php
+php -l pertemuan-08/InternationalStudent.php
+php -l pertemuan-08/StudentPresenter.php
+php -l pertemuan-08/StudentRepository.php
+php -l pertemuan-08/index.php
+php -l pertemuan-08/demo_konsep.php
 ```
 
 ---
@@ -259,6 +318,9 @@ php pertemuan-05/demo_konsep.php
 
 # Pengujian modul Pertemuan 06 (12 skenario terverifikasi)
 php pertemuan-06/demo_konsep.php
+
+# Pengujian modul Pertemuan 08 (10 skenario terverifikasi 100%)
+php pertemuan-08/demo_konsep.php
 ```
 
 ---

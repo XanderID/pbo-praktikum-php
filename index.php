@@ -37,6 +37,14 @@ $daftarPertemuan = [
         "status" => "Tersedia",
         "deskripsi" => "Arsitektur parent abstract class Mahasiswa dengan child class MahasiswaReguler dan MahasiswaBeasiswa, constructor chaining parent::__construct(), method overriding hitungBiaya(), trait, dan CRUD polimorfis.",
         "jumlah_file" => "14 Berkas Program"
+    ],
+    [
+        "nomor" => "08",
+        "judul" => "Overloading & Overriding dalam PHP",
+        "path" => "pertemuan-08/",
+        "status" => "Tersedia",
+        "deskripsi" => "Perbedaan konseptual Java/C++ vs PHP, variadic parameter (...), overloading dinamis via magic method __call() pada StudentPresenter, runtime subtype polymorphism, subclass RegularStudent, ScholarshipStudent, dan InternationalStudent.",
+        "jumlah_file" => "16 Berkas Program"
     ]
 ];
 ?>
@@ -132,6 +140,9 @@ $daftarPertemuan = [
                     </a>
                     <a href="pertemuan-06/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
                         README Modul 06
+                    </a>
+                    <a href="pertemuan-08/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 08
                     </a>
                 </div>
             </div>
