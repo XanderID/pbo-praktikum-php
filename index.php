@@ -45,6 +45,14 @@ $daftarPertemuan = [
         "status" => "Tersedia",
         "deskripsi" => "Perbedaan konseptual Java/C++ vs PHP, variadic parameter (...), overloading dinamis via magic method __call() pada StudentPresenter, runtime subtype polymorphism, subclass RegularStudent, ScholarshipStudent, dan InternationalStudent.",
         "jumlah_file" => "16 Berkas Program"
+    ],
+    [
+        "nomor" => "10",
+        "judul" => "Final and Friend dalam PHP",
+        "path" => "pertemuan-10/",
+        "status" => "Tersedia",
+        "deskripsi" => "Pembatasan pewarisan & overriding via Final Class dan Final Method, sinergi final dengan polymorphism, proteksi akses private, alternatif Friend melalui public getter, integrasi UKT mahasiswa, serta CRUD polimorfis Data Pegawai.",
+        "jumlah_file" => "16 Berkas Program"
     ]
 ];
 ?>
@@ -143,6 +151,9 @@ $daftarPertemuan = [
                     </a>
                     <a href="pertemuan-08/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
                         README Modul 08
+                    </a>
+                    <a href="pertemuan-10/README.md" class="text-blue-700 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                        README Modul 10
                     </a>
                 </div>
             </div>

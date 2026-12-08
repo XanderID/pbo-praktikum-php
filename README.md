@@ -96,6 +96,23 @@ php/
     |-- latihan_kalkulator.php          # Latihan DOCX: Kalkulator 4 Argumen & Uji Exception
     |-- latihan_hewan.php               # Latihan DOCX: Subclass Ayam & Fallback Method Parent
     `-- demo_konsep.php                 # Runner pengujian otomatis 10 skenario wajib modul 08
+`-- pertemuan-10/                       # Modul 10: Final and Friend dalam PHP
+    |-- README.md                       # Panduan teknis lengkap Pertemuan 10
+    |-- index.php                       # Dashboard CRUD Pegawai Polimorfis & Sandbox Final/Friend
+    |-- Pegawai.php                     # Parent Class Pegawai (private nip/nama, final getNip, hitungGaji)
+    |-- PegawaiTetap.php                # Subclass Pegawai Tetap (overriding hitungGaji)
+    |-- PegawaiKontrak.php              # Subclass Pegawai Kontrak (overriding hitungGaji)
+    |-- LaporanPegawai.php              # Final Class pelaporan polimorfis berbasis public getter
+    |-- PegawaiRepository.php           # Repositori CRUD Pegawai berbasis Session
+    |-- 01_class_biasa.php              # Eksperimen 1: Inheritance dan overriding
+    |-- 02_final_class.php              # Eksperimen 2: Pembatasan inheritance via final class
+    |-- 03_final_method.php             # Eksperimen 3: Pembatasan overriding via final method
+    |-- 04_final_polymorphism.php       # Eksperimen 4: Sinergi final & polymorphism (+ Sapi)
+    |-- 05_private_access.php           # Eksperimen 5: Pembatasan akses private & getter
+    |-- 06_friend_alternatif.php        # Eksperimen 6: Alternatif Friend PHP via public getter
+    |-- 07_integrasi_mahasiswa.php      # Eksperimen 7: Integrasi data UKT Mahasiswa
+    |-- 08_tugas_pegawai.php            # Tugas Mandiri: Data Pegawai berdiri sendiri
+    `-- demo_konsep.php                 # Runner pengujian otomatis 12 skenario wajib modul 10
 ```
 
 ---
@@ -109,6 +126,7 @@ php/
 | **05** | [Pertemuan 05: Enkapsulasi (Encapsulation)](./pertemuan-05/) | Perlindungan integritas state objek dari modifikasi luar class, penguasaan visibility modifier (private, protected, public), perancangan gerbang getter dan setter dengan validasi defensif terpusat, penerapan immutability pada identitas unik (NIM read-only tanpa setNim), enkapsulasi berbasis perilaku bisnis nyata (operasi setor dan tarik pada class Rekening), serta refactoring arsitektur aplikasi CRUD Mahasiswa. | Selesai |
 | **06** | [Pertemuan 06: Inheritance (Pewarisan Class)](./pertemuan-06/) | Perancangan arsitektur berorientasi objek menggunakan inheritance: pemahaman hubungan is-a versus has-a (komposisi), superclass abstrak Mahasiswa, subclass MahasiswaReguler dan MahasiswaBeasiswa, constructor chaining parent::__construct(), method overriding hitungBiaya(), pemanfaatan trait sebagai horizontal reuse, serta dashboard CRUD polimorfis. | Selesai |
 | **08** | [Pertemuan 08: Overloading dan Overriding dalam PHP](./pertemuan-08/) | Perbedaan konseptual traditional method overloading (Java/C++) vs overloading dinamis PHP via magic method `__call()`, parameter variadic (`...`), runtime subtype polymorphism, subclass `RegularStudent`, `ScholarshipStudent`, dan `InternationalStudent`, aturan pembatasan `final`, `private`, visibilitas, kompatibilitas signature (LSP), serta dashboard CRUD dengan live presenter playground. | Selesai |
+| **10** | [Pertemuan 10: Final and Friend dalam PHP](./pertemuan-10/) | Pembatasan pewarisan dan overriding menggunakan `final class` dan `final method`, sinergi `final` dengan polymorphism (`Hewan`), enkapsulasi properti `private`, pemahaman konsep *Friend* dan alternatifnya melalui getter `public` pada PHP, integrasi data UKT mahasiswa (`LaporanMahasiswa`), serta tugas mandiri dan CRUD polimorfis Data Pegawai (`LaporanPegawai`). | Selesai |
 
 ---
 
@@ -204,6 +222,21 @@ Dokumentasi teknis lengkap dapat diakses pada [pertemuan-08/README.md](./pertemu
 
 ---
 
+### Rincian Modul Pertemuan 10
+
+Dokumentasi teknis lengkap dapat diakses pada [pertemuan-10/README.md](./pertemuan-10/README.md). Berkas yang telah diimplementasikan:
+1. [Pegawai.php](./pertemuan-10/Pegawai.php) - Parent class entitas pegawai dengan properti `private` (`nip`, `nama`), `protected` (`gajiPokok`), `final public function getNip()`, getter/setter defensif, dan method `hitungGaji()`.
+2. [PegawaiTetap.php](./pertemuan-10/PegawaiTetap.php) - Subclass pegawai tetap yang meng-override `hitungGaji()` (`gajiPokok + tunjanganTetap`).
+3. [PegawaiKontrak.php](./pertemuan-10/PegawaiKontrak.php) - Subclass pegawai kontrak yang meng-override `hitungGaji()` (`gajiPokok + bonusKontrak`).
+4. [LaporanPegawai.php](./pertemuan-10/LaporanPegawai.php) - `final class` pelaporan yang mengakses data melalui public getter dan polymorphism.
+5. [PegawaiRepository.php](./pertemuan-10/PegawaiRepository.php) - Repositori CRUD polimorfis berbasis sesi PHP (`$_SESSION['pbo10_pegawai']`).
+6. [index.php](./pertemuan-10/index.php) - Dashboard CRUD Pegawai & Sandbox Interaktif Final/Private/Alternatif Friend.
+7. [01_class_biasa.php](./pertemuan-10/01_class_biasa.php) s/d [07_integrasi_mahasiswa.php](./pertemuan-10/07_integrasi_mahasiswa.php) - Tujuh eksperimen modul yang berdiri sendiri lengkap dengan uji error terisolasi.
+8. [08_tugas_pegawai.php](./pertemuan-10/08_tugas_pegawai.php) - Tugas mandiri Data Pegawai (P001 Andi, P002 Siti, P003 Budi) berdiri sendiri.
+9. [demo_konsep.php](./pertemuan-10/demo_konsep.php) - Runner pengujian otomatis 12 skenario wajib modul 10 (CLI & Web).
+
+---
+
 ## Lingkungan Pengembangan dan Kebutuhan Sistem
 
 | Perangkat / Tool | Versi / Spesifikasi | Peran Teknis |
@@ -238,6 +271,8 @@ Setelah server aktif, buka peramban web dan akses:
   * Modul Pertemuan 04: `http://localhost:8000/pertemuan-04/`
   * Modul Pertemuan 05: `http://localhost:8000/pertemuan-05/`
   * Modul Pertemuan 06: `http://localhost:8000/pertemuan-06/`
+  * Modul Pertemuan 08: `http://localhost:8000/pertemuan-08/`
+  * Modul Pertemuan 10: `http://localhost:8000/pertemuan-10/`
 
 #### Opsi Alternatif: Menjalankan Khusus per Modul Tertentu
 Jika ingin menjalankan web server lokal langsung di dalam folder pertemuan tertentu:
@@ -304,6 +339,16 @@ php -l pertemuan-08/StudentPresenter.php
 php -l pertemuan-08/StudentRepository.php
 php -l pertemuan-08/index.php
 php -l pertemuan-08/demo_konsep.php
+
+# Pengecekan modul Pertemuan 10
+php -l pertemuan-10/Pegawai.php
+php -l pertemuan-10/PegawaiTetap.php
+php -l pertemuan-10/PegawaiKontrak.php
+php -l pertemuan-10/LaporanPegawai.php
+php -l pertemuan-10/PegawaiRepository.php
+php -l pertemuan-10/index.php
+php -l pertemuan-10/demo_konsep.php
+php -l pertemuan-10/08_tugas_pegawai.php
 ```
 
 ---
@@ -321,6 +366,9 @@ php pertemuan-06/demo_konsep.php
 
 # Pengujian modul Pertemuan 08 (10 skenario terverifikasi 100%)
 php pertemuan-08/demo_konsep.php
+
+# Pengujian modul Pertemuan 10 (12 skenario terverifikasi 100%)
+php pertemuan-10/demo_konsep.php
 ```
 
 ---
